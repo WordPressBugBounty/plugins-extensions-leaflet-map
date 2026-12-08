@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3.1
+Stable tag: 6.3.2
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -136,12 +136,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-### 6.3.1
+### 6.3.2
 
-* new version leaflet plugin leaflet-gesture
-* new version leaflet plugin togeojson
-* new version leaflet plugin leaflet-rotate
-* new version leaflet plugin leaflet-providers
-* fixed bug in filemgr "Copy to Clipboard"
+* fixed XSS featured-map
+* fixed XSS overviewmap
+* fixed XSS zoomhomemap
+* new for overviewmap: you can specify latitude and longitude in two custom fields also, see documentation
 
 [Changelog](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)
