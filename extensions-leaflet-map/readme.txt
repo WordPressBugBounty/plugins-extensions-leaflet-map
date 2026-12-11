@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3.2
+Stable tag: 6.3.3
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -112,7 +112,7 @@ RewriteRule .*\.gpx$ - [L,T=application/gpx+xml]
 
 = Apropos GDPR/DSGVO =
 
-* If you need a plugin for this try [DSGVO snippet for Leaflet Map and its Extensions](https://wordpress.org/plugins/dsgvo-leaflet-map/).
+* If you need a plugin for this try [GDPR (DSGVO) snippet for Leaflet Map and WP GPX Maps](https://wordpress.org/plugins/dsgvo-leaflet-map/).
 * If you use [Complianz | GDPR/CCPA Cookie Consent](https://wordpress.org/plugins/complianz-gdpr/) see [here](https://complianz.io/leaflet-maps/).
 
 = How can I report security bugs?
@@ -136,11 +136,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-### 6.3.2
+### 6.3.3
 
-* fixed XSS featured-map
-* fixed XSS overviewmap
-* fixed XSS zoomhomemap
-* new for overviewmap: you can specify latitude and longitude in two custom fields also, see documentation
+* fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
+* fixed XSS elevation-track
+* fixed bug in leaflet-search
+* listmarker: optimize checking options
 
 [Changelog](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)

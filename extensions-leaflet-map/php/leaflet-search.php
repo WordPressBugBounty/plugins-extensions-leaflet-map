@@ -324,6 +324,7 @@ function leafext_leafletsearch_function( $atts, $content, $shortcode ) {
 		$allproperties           = array_map( 'trim', explode( ',', $options['propertyName'] ) );
 		$options['propertyName'] = implode( $allproperties ) . wp_rand( 1, 20 ); // "leafextsearch";
 		leafext_enqueue_leafletsearch();
+		leafext_enqueue_purify();
 		// var_dump( $options );
 		$javascript_params = '';
 		foreach ( $options as $k => $v ) {
@@ -436,12 +437,7 @@ function leafext_leafletsearch_script( $options, $javascript_params, $allpropert
 								if ( a.getPopup() ) {
 									if ( a.getPopup().getContent() ) {
 										let this_content = a.getPopup().getContent();
-										// replace - strip out HTML
-										this_content=this_content.replace( /<p>/ig, ' ');
-										this_content=this_content.replace( /<br>/ig, ' ');
-										this_content=this_content.replace( /(<([^>]+)>)/ig,'');
-										this_content=this_content.replace( / \| /g, '');
-										this_content=this_content.replace( / +/g, ' ');
+										// markers popupContent are verified in leaflet-marker shortcode
 										leafextsearch = leafextsearch.concat(' | ', this_content );
 									}
 								}
@@ -449,7 +445,7 @@ function leafext_leafletsearch_script( $options, $javascript_params, $allpropert
 							}
 							else {
 								if (a.options[att_property] && a.options[att_property] != "") {
-									//console.log("a.options[att_property] "+att_property);
+									// console.log("a.options[att_property] "+att_property);
 									leafextsearch = leafextsearch.concat(' | ',a.options[att_property]);
 								} else {
 									//console.log("was nun?");
@@ -500,17 +496,11 @@ function leafext_leafletsearch_script( $options, $javascript_params, $allpropert
 										}
 									} else
 									if (att_property == "popupContent") {
-										//console.log("popupContent");
+										// console.log("popupContent");
 										if ( layer.getPopup() ) {
 											if ( layer.getPopup().getContent() ) {
-												let this_content = layer.getPopup().getContent();
-												// replace - strip out HTML
-												this_content=this_content.replace( /<p>/ig, ' ');
-												this_content=this_content.replace( /<br>/ig, ' ');
-												this_content=this_content.replace( /(<([^>]+)>)/ig,'');
-												this_content=this_content.replace( / \| /g, '');
-												this_content=this_content.replace( / +/g, ' ');
-												leafextsearch = leafextsearch.concat(' | ', this_content );
+												// These are verified in leaflet-polygon, -circle and -line shortcode
+												leafextsearch = leafextsearch.concat(' | ', leafext_sanitize_js_output(layer.getPopup().getContent() ));
 											}
 										}
 									}
@@ -573,23 +563,14 @@ function leafext_leafletsearch_script( $options, $javascript_params, $allpropert
 							}
 							for (let i = 0; i < all_properties.length; i++) {
 								att_property = all_properties[i];
-								//console.log(att_property);
+								// console.log(att_property);
 								// console.log(layer.feature.properties.hasOwnProperty(att_property));
 								// console.log(layer.feature.properties);
 								//if (layer.feature.properties.hasOwnProperty(att_property)) {
 								if (att_property == "popupContent") {
 									if ( layer.getPopup() ) {
 										// console.log("geojson popup");
-										//layer.feature.properties['popupContent'] = layer.getPopup().getContent();
-										let this_content = layer.getPopup().getContent();
-										// replace - strip out HTML
-										this_content=this_content.replace( /<p>/ig, ' ');
-										this_content=this_content.replace( /<br>/ig, ' ');
-										this_content=this_content.replace( /(<([^>]+)>)/ig,'');
-										this_content=this_content.replace( / \| /g, '');
-										this_content=this_content.replace( / +/g, ' ');
-										leafextsearch = leafextsearch.concat(' | ', this_content );
-										//console.log(leafextsearch);
+										leafextsearch = leafextsearch.concat(' | ',leafext_sanitize_js_output(layer.getPopup().getContent().textContent));
 									}
 								} else {
 									if (layer.feature.properties.hasOwnProperty(att_property)) {
