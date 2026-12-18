@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3.3
+Stable tag: 6.3.4
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -136,11 +136,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-### 6.3.3
+### 6.3.4
 
-* fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
-* fixed XSS elevation-track
-* fixed bug in leaflet-search
-* listmarker: optimize checking options
+* fixed XSS elevation control switchtrack
 
 [Changelog](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)
