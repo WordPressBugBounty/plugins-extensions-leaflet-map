@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3.4
+Stable tag: 6.3.5
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -136,8 +136,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-### 6.3.4
+### 6.3.5
 
-* fixed XSS elevation control switchtrack
+* fixed XSS cluster geojson marker
+* fixed XSS hover geojsontooltip
+* fixed bugs hoverlap
+* improved script queuing
 
 [Changelog](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)
